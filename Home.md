@@ -1,6 +1,35 @@
 Namecheap API for Python
 ===========
 
+https://github.com/gamesharkmike/PyNamecheap/wiki
+https://github.com/gamesharkmike/PyNamecheap/blob/master/namecheap_tests.py
+https://github.com/gamesharkmike/PyNamecheap/blob/master/namecheap.py#L441
+https://www.namecheap.com/support/api/methods/domains-dns/get-list.aspx
+
+https://www.journaldev.com/23232/python-add-to-dictionary
+https://developers.google.com/edu/python/dict-files
+
+```python
+# Set API key for sandbox or production
+prod_key = "__"
+sand_key = "__"
+api_key = sand_key
+api_key = prod_key# Comment out for sandbox,leave4prod
+
+ip = "__"
+
+# Set API object
+from namecheap import Api
+if api_key == prod_key:
+    api = Api("gamesharkmike", api_key, "gamesharkmike", ip, sandbox = False)
+elif api_key == sand_key:
+    api = Api("gamesharkmike", api_key, "gamesharkmike", ip, sandbox = True)
+```
+
+```
+
+https://github.com/gamesharkmike/PyNamecheap/blob/master/namecheap_tests.py https://github.com/gamesharkmike/PyNamecheap/blob/master/namecheap.py#L441
+
 ```python
 # List domains
 domains = api.domains_getList()
