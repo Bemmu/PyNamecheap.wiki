@@ -26,7 +26,7 @@ elif api_key == sand_key:
     api = Api("gamesharkmike", api_key, "gamesharkmike", ip, sandbox = True)
 ```
 
-```
+
 
 https://github.com/gamesharkmike/PyNamecheap/blob/master/namecheap_tests.py https://github.com/gamesharkmike/PyNamecheap/blob/master/namecheap.py#L441
 
