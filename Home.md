@@ -13,12 +13,12 @@ https://developers.google.com/edu/python/dict-files
 
 ```python
 # Set API key for sandbox or production
-prod_key = "__"
-sand_key = "__"
+prod_key = "my_production_env_api_Key"
+sand_key = "my_sandbox_env_api_Key"
 api_key = sand_key
 api_key = prod_key# Comment out for sandbox,leave4prod
 
-ip = "__"
+ip = "my_ip_address"
 
 # Set API object
 from namecheap import Api
