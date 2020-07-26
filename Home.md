@@ -1,7 +1,7 @@
 Namecheap API for Python
 ===========
 
-```
+```python
 # List domains
 domains = api.domains_getList()
 for d in domains:
@@ -50,16 +50,16 @@ You'll get to your credentials page. From here you need to take note of your api
 ### How to access the API from Python
 
 Copy namecheap.py to your project. In Python you can access the API as follows:
-
+```python
     from namecheap import Api
     api = Api(username, api_key, username, ip_address, sandbox = True)
-
+```
 The fields are the ones which appear in the credentials screen above. The username appears twice, because you might be acting on behalf of someone else.
 
 ### Registering a domain name using the API
 
 Unfortunately you need a bunch of contact details to register a domain, so it is not as easy as just providing the domain name. In the sandbox, the following contact details are acceptable. Trickiest field is the phone number, which has to be formatted as shown.
-
+```python
     api.domains_create(
         DomainName = 'registeringadomainthroughtheapiwow.com',
         FirstName = 'Jack',
@@ -72,28 +72,28 @@ Unfortunately you need a bunch of contact details to register a domain, so it is
         Phone = '+81.123123123',
         EmailAddress = 'jack.trotter@example.com'
     )
-
+```
 This call should succeed in the sandbox, but if you use the API to check whether this domain is available after registering it, the availability will not change. This is normal.
 
 ### How to check if a domain name is available
 
 The domains_check method returns True if the domain is available.
-
+```python
     api.domains_check(domain_name)
-
+```
 You can also pass a list of domain names, in which case it does a batch check for all and returns a dictionary of the answers.
 You should probably not be writing a mass domain checking tool using this, it is intended to be used before registering a domain.
 
 ### CLI tool usage
 
 First, you need to edit `./credentials.py` file to provide API access for the script. The example is following:
-
+```python
     #!/usr/bin/env python
 
     api_key = '0123456789abcdef0123456789abcdef'
     username = 'myusername'
     ip_address = '10.0.0.1'
-
+python
 Then you just call the script with desired arguments:
 
     ./namecheap-api-cli --domain example.org --list
@@ -107,7 +107,7 @@ Then you just call the script with desired arguments:
 ### Basic host records management code
 
 Here's the example of simple DNS records management script:
-
+```python
     #!/usr/bin/env python
 
     """
@@ -141,14 +141,14 @@ Here's the example of simple DNS records management script:
     # delete record we just created,
     # selecting it by Name, Type and Address values
     api.domains_dns_delHost(domain, record)
-
+```
 ### Retry mechanism
 
 Sometimes you could face wrong API responses, which are related to server-side errors.
 
 Thanks to @gstein, we implemented retry mechanism, one could enable it by adding 2 parameters to Api instance:
 
-```
+```python
 api = Api(username, api_key, username, ip_address, sandbox=False,
           attempts_count=3,
           attempts_delay=0.1)
