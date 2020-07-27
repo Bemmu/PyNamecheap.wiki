@@ -19,13 +19,14 @@ api_key = sand_key
 api_key = prod_key# Comment out for sandbox,leave4prod
 
 ip = "my_ip_address"
+username = "gamesharkmike"
 
 # Set API object
 from namecheap import Api
 if api_key == prod_key:
-    api = Api("gamesharkmike", api_key, "gamesharkmike", ip, sandbox = False)
+    api = Api(username, api_key, username, ip, sandbox = False)
 elif api_key == sand_key:
-    api = Api("gamesharkmike", api_key, "gamesharkmike", ip, sandbox = True)
+    api = Api(username, api_key, username, ip, sandbox = True)
 ```
 
 
