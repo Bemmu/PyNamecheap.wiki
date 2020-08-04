@@ -45,6 +45,7 @@ iter(api.domains_getList())
 ```
 
 PyNamecheap is a Namecheap API client in Python.
+==============
 API itself is documented at <https://www.namecheap.com/support/api/intro/>
 
 This client supports:
